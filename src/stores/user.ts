@@ -41,14 +41,29 @@ export const useUserStore = defineStore(
 
     // 用户登出
     const userLogout = async () => {
-      await adminLogoutAPI()
-      userInfo.value.token = ''
-      userInfo.value.roles = []
+      try {
+        await adminLogoutAPI()
+      } catch (error) {
+        console.error('退出登录API调用失败:', error)
+      } finally {
+        // 无论API调用是否成功，都清除本地用户信息
+        userInfo.value.token = ''
+        userInfo.value.roles = []
+        userInfo.value.username = ''
+        userInfo.value.password = ''
+        userInfo.value.avatar = ''
+        userInfo.value.menus = []
+      }
     }
 
     // 前端登出
     const fedLogout = () => {
       userInfo.value.token = ''
+      userInfo.value.roles = []
+      userInfo.value.username = ''
+      userInfo.value.password = ''
+      userInfo.value.avatar = ''
+      userInfo.value.menus = []
     }
 
     return {

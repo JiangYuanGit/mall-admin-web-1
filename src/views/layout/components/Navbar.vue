@@ -24,9 +24,14 @@ const handleToggleSideBar = () => {
 
 // 处理用户登出
 const handleLogout = async () => {
-  await userStore.userLogout()
-  // 为了重新实例化vue-router对象 避免bug
-  location.reload()
+  try {
+    await userStore.userLogout()
+  } catch (error) {
+    console.error('退出登录失败:', error)
+  } finally {
+    // 为了重新实例化vue-router对象 避免bug
+    location.reload()
+  }
 }
 </script>
 

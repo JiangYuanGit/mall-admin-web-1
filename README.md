@@ -24,24 +24,24 @@
 
 ### 项目演示
 
-项目在线演示地址：[https://www.macrozheng.com/admin/](https://www.macrozheng.com/admin/)
+项目在线演示地址：<https://www.macrozheng.com/admin/>
 
 ![后台管理系统功能演示](http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/project/mall_admin_show.png)
 
 ### 技术选型
 
-| 技术                        | 说明                  | 官网                                                    |
-| --------------------------- | --------------------- | ------------------------------------------------------- |
-| Vue                         | 前端框架              | https://cn.vuejs.org/                                   |
-| Element Plus                | 前端UI框架            | https://element-plus.org/                               |
-| Vue Router                  | 路由框架              | https://router.vuejs.org/                               |
-| Pinia                       | 全局状态管理框架      | https://pinia.vuejs.org/                                |
-| Pinia Plugin Persistedstate | Pinia持久化插件       | https://prazdevs.github.io/pinia-plugin-persistedstate/ |
-| Axios                       | 前端HTTP框架          | https://github.com/axios/axios                          |
-| vue-charts                  | 基于Echarts的图表框架 | https://github.com/ecomfe/vue-echarts                   |
-| TinyMCE Vue                 | 富文本编辑器          | https://github.com/tinymce/tinymce-vue                  |
-| Js-cookie                   | cookie管理工具        | https://github.com/js-cookie/js-cookie                  |
-| vue-element-admin           | 项目脚手架            | https://github.com/PanJiaChen/vue-element-admin         |
+| 技术                          | 说明             | 官网                                                        |
+| --------------------------- | -------------- | --------------------------------------------------------- |
+| Vue                         | 前端框架           | <https://cn.vuejs.org/>                                   |
+| Element Plus                | 前端UI框架         | <https://element-plus.org/>                               |
+| Vue Router                  | 路由框架           | <https://router.vuejs.org/>                               |
+| Pinia                       | 全局状态管理框架       | <https://pinia.vuejs.org/>                                |
+| Pinia Plugin Persistedstate | Pinia持久化插件     | <https://prazdevs.github.io/pinia-plugin-persistedstate/> |
+| Axios                       | 前端HTTP框架       | <https://github.com/axios/axios>                          |
+| vue-charts                  | 基于Echarts的图表框架 | <https://github.com/ecomfe/vue-echarts>                   |
+| TinyMCE Vue                 | 富文本编辑器         | <https://github.com/tinymce/tinymce-vue>                  |
+| Js-cookie                   | cookie管理工具     | <https://github.com/js-cookie/js-cookie>                  |
+| vue-element-admin           | 项目脚手架          | <https://github.com/PanJiaChen/vue-element-admin>         |
 
 ### 项目布局
 
@@ -68,22 +68,18 @@ src -- 源码目录
 
 ## 搭建步骤
 
-- 下载node并安装，支持v20以上版本（建议下载v20 LTS版本）：https://nodejs.org/zh-cn/download/archive/v20.20.0
+- 下载node并安装，支持v20以上版本（建议下载v20 LTS版本）：<https://nodejs.org/zh-cn/download/archive/v20.20.0>
 - 该项目为前后端分离项目，访问本地访问接口需搭建后台环境，搭建请参考后端项目[传送门](https://github.com/macrozheng/mall);
-- 访问在线接口无需搭建后台环境，只需将`.env.development`文件中的`VITE_BASE_SERVER_URL`改为[https://admin-api.macrozheng.com](https://admin-api.macrozheng.com)即可;
-- 如果你对接的是[mall-swarm](https://github.com/macrozheng/mall-swarm) 微服务后台的话，所有接口都需要通过网关访问，需要将`.env.development`文件中的`VITE_BASE_SERVER_URL`改为[http://localhost:8201/mall-admin](http://localhost:8201/mall-admin) ；
+- 访问在线接口无需搭建后台环境，只需将`.env.development`文件中的`VITE_BASE_SERVER_URL`改为<https://admin-api.macrozheng.com>即可;
+- 如果你对接的是[mall-swarm](https://github.com/macrozheng/mall-swarm) 微服务后台的话，所有接口都需要通过网关访问，需要将`.env.development`文件中的`VITE_BASE_SERVER_URL`改为<http://localhost:8201/mall-admin> ；
 - 克隆源代码到本地，使用VSCode打开，并完成编译;
 - 在命令行中运行命令：`npm install`,下载相关依赖;
 - 在命令行中运行命令：`npm run dev`,运行项目;
-- 访问地址：[http://localhost:5173](http://localhost:5173)即可打开后台管理系统页面;
+- 访问地址：<http://localhost:5173>即可打开后台管理系统页面;
 - 具体部署过程请参考：[mall前端项目的安装与部署](https://www.macrozheng.com/mall/deploy/mall_deploy_web.html)
 - 前端自动化部署请参考：[使用Jenkins一键打包部署前端应用，就是这么6！](https://www.macrozheng.com/mall/reference/jenkins_vue.html)
 
-## 公众号
-
-加微信群交流，公众号后台回复「**加群**」即可。
-
-![公众号图片](http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/banner/qrcode_for_macrozheng_258.jpg)
+<br />
 
 ## 许可证
 

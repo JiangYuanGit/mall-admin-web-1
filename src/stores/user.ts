@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
 import { getAdminInfoAPI, adminLoginAPI, adminLogoutAPI } from '@/apis/admin'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import type { LoginParam, UserInfo } from '@/types/admin'
+import { ElMessage } from 'element-plus'
 
 export const useUserStore = defineStore(
   'user',
   () => {
-    // 用户信息
     const userInfo = ref<UserInfo>({
       username: '',
       password: '',
@@ -16,21 +16,30 @@ export const useUserStore = defineStore(
       menus: [],
     })
 
-    // 用户登录
-    const userLogin = async (loginParam: LoginParam) => {
+    const rememberMe = ref(false)
+
+    const isLoggedIn = computed(() => {
+      return userInfo.value.token !== '' && userInfo.value.token !== null
+    })
+
+    const userLogin = async (loginParam: LoginParam, remember: boolean = false) => {
       const res = await adminLoginAPI(loginParam)
       const tokenStr = res.data.tokenHead + res.data.token
       userInfo.value.token = tokenStr
       userInfo.value.username = loginParam.username
-      userInfo.value.password = loginParam.password
+      if (remember) {
+        rememberMe.value = true
+        userInfo.value.password = loginParam.password
+      } else {
+        rememberMe.value = false
+        userInfo.value.password = ''
+      }
       await getUserInfo()
     }
 
-    // 获取用户信息
     const getUserInfo = async () => {
       const res = await getAdminInfoAPI()
       if (res.data.roles && res.data.roles.length > 0) {
-        // 验证返回的roles是否是一个非空数组
         userInfo.value.roles = res.data.roles
       } else {
         throw new Error('该用户暂未分配角色，请先分配角色！')
@@ -39,43 +48,63 @@ export const useUserStore = defineStore(
       userInfo.value.avatar = res.data.icon
     }
 
-    // 用户登出
     const userLogout = async () => {
       try {
         await adminLogoutAPI()
+        ElMessage.success('退出登录成功')
       } catch (error) {
-        console.error('退出登录API调用失败:', error)
+        console.warn('后端退出登录接口调用失败，已强制前端登出', error)
+        ElMessage.warning('退出登录时后端服务异常，已强制登出')
       } finally {
-        // 无论API调用是否成功，都清除本地用户信息
-        userInfo.value.token = ''
-        userInfo.value.roles = []
-        userInfo.value.username = ''
-        userInfo.value.password = ''
-        userInfo.value.avatar = ''
-        userInfo.value.menus = []
+        clearUserState()
       }
     }
 
-    // 前端登出
     const fedLogout = () => {
+      clearUserState()
+    }
+
+    const clearUserState = () => {
       userInfo.value.token = ''
       userInfo.value.roles = []
-      userInfo.value.username = ''
-      userInfo.value.password = ''
-      userInfo.value.avatar = ''
       userInfo.value.menus = []
+      userInfo.value.avatar = ''
+      if (!rememberMe.value) {
+        userInfo.value.username = ''
+        userInfo.value.password = ''
+      }
+    }
+
+    const restoreLoginState = async () => {
+      if (!isLoggedIn.value) {
+        return false
+      }
+      try {
+        await getUserInfo()
+        return true
+      } catch (error) {
+        console.warn('Token 验证失败，需要重新登录', error)
+        clearUserState()
+        return false
+      }
     }
 
     return {
       userInfo,
+      rememberMe,
+      isLoggedIn,
       userLogin,
       getUserInfo,
       userLogout,
       fedLogout,
+      clearUserState,
+      restoreLoginState,
     }
   },
   {
-    // 持久化配置
-    persist: true,
+    persist: {
+      key: 'mall-admin-user',
+      pick: ['userInfo.username', 'userInfo.password', 'rememberMe'],
+    },
   },
 )

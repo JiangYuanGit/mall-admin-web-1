@@ -6,31 +6,25 @@ import { isvalidUsername } from '@/utils/validate';
 import login_center_bg from '@/assets/images/login_center_bg.png'
 import { type FormInstance, type FormRules } from 'element-plus';
 
-// 使用Vue Router和Pinia
 const router = useRouter()
 const userStore = useUserStore()
 
-// 表单引用
 const loginFormRef = ref<FormInstance>()
 
-// 登陆表单数据
 const loginForm = reactive({
   username: '',
   password: '',
+  remember: false,
 })
 
-// 表单参数校验规则
 const loginRules = reactive<FormRules<typeof loginForm>>({
   username: [{ required: true, trigger: 'blur', validator: validateUsername }],
   password: [{ required: true, trigger: 'blur', validator: validatePass }]
 })
 
-// 登陆按钮进度条
 const loading = ref(false)
-// 公众号对话框是否可见
 const dialogVisible = ref(false)
 
-// 用户名验证函数
 function validateUsername(rule: unknown, value: string, callback: (error?: Error) => void) {
   if (!isvalidUsername(value)) {
     callback(new Error('请输入正确的用户名'))
@@ -39,7 +33,6 @@ function validateUsername(rule: unknown, value: string, callback: (error?: Error
   }
 };
 
-// 密码验证函数
 function validatePass(rule: unknown, value: string, callback: (error?: Error) => void) {
   if (value.length < 3) {
     callback(new Error('密码不能小于3位'))
@@ -48,16 +41,17 @@ function validatePass(rule: unknown, value: string, callback: (error?: Error) =>
   }
 };
 
-// 组件挂载完成后调用
 onMounted(() => {
-  loginForm.username = userStore.userInfo.username
-  loginForm.password = userStore.userInfo.password
-  if (loginForm.username === undefined || loginForm.username == null || loginForm.username === '') {
-    loginForm.username = 'admin';
+  if (userStore.rememberMe && userStore.userInfo.username) {
+    loginForm.username = userStore.userInfo.username
+    loginForm.password = userStore.userInfo.password
+    loginForm.remember = true
+  } else {
+    loginForm.username = 'admin'
+    loginForm.remember = false
   }
 })
 
-// 处理登录按钮事件
 const handleLogin = () => {
   loginFormRef.value!.validate(async (valid) => {
     if (valid) {
@@ -66,7 +60,7 @@ const handleLogin = () => {
         await userStore.userLogin({
           username: loginForm.username.trim(),
           password: loginForm.password
-        })
+        }, loginForm.remember)
         loading.value = false
         router.push({ path: '/' })
       }
@@ -107,6 +101,9 @@ const handleLogin = () => {
               </span>
             </template>
           </el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-checkbox v-model="loginForm.remember">记住我</el-checkbox>
         </el-form-item>
         <el-form-item style="margin-bottom: 60px;text-align: center">
           <el-button style="width: 45%" type="primary" :loading="loading" @click="handleLogin">
